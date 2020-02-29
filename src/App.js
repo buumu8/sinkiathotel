@@ -9,7 +9,7 @@ function App() {
     <div className="App">
       <Main />
       <div className='footer'>
-          All Right Reserved © 2020. Sinkiat Thani Hotel™. www.sinkiathotel.com, Tel: +66 074-711336, Email: contact@sinkiathotel.com
+          All Right Reserved © 2020. Sinkiat Thani Hotel™. <a href='http://www.sinkiathotel.com'>www.sinkiathotel.com</a>, <a href='tel:+66074-711-336'>Tel: +66 074-711336</a>, Email: <a href='mailto:contact@sinkiathotel.com'>contact@sinkiathotel.com</a>
       </div>
     </div>
   );
