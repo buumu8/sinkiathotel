@@ -16,14 +16,6 @@ function Attraction(props) {
 		        	: "Lipe Island"
 		},
 		{
-		        src: 'https://lh3.googleusercontent.com/proxy/jvJaCGgPbp2FKXaPX3Qm6TwBofr2dFjfhQQ33NltoZ14j7OUa_1Dil25XfM5_YMPgWm-teNde2-xJvbi7N7qxLqDN2JOQv_BdwtOoKmJ3HIFlOhlAkD5YcTEaSfqrNfSgZvwuQ6RUxhpchThKuIdz_-ge1BiANbRT7oQdTzsNumZcNZHWlYmdumNr8wr9s7EkNCjSxpZejw3SnnQYDdEPEdM0OQsPaqyh-dR',
-		        thumbnail: 'https://lh3.googleusercontent.com/proxy/jvJaCGgPbp2FKXaPX3Qm6TwBofr2dFjfhQQ33NltoZ14j7OUa_1Dil25XfM5_YMPgWm-teNde2-xJvbi7N7qxLqDN2JOQv_BdwtOoKmJ3HIFlOhlAkD5YcTEaSfqrNfSgZvwuQ6RUxhpchThKuIdz_-ge1BiANbRT7oQdTzsNumZcNZHWlYmdumNr8wr9s7EkNCjSxpZejw3SnnQYDdEPEdM0OQsPaqyh-dR',
-		        thumbnailWidth: 80,
-		        thumbnailHeight: 80,
-		        caption: props.language === 'TH' ? "เกาะหินงาม" 
-		        	: "Hin Ngam Island"
-		},
-		{
 		        src: 'https://paapaii.com/wp-content/uploads/2018/05/%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B9%84%E0%B8%82%E0%B9%882.jpg',
 		        thumbnail: 'https://paapaii.com/wp-content/uploads/2018/05/%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B0%E0%B9%84%E0%B8%82%E0%B9%882.jpg',
 		        thumbnailWidth: 80,
@@ -62,14 +54,6 @@ function Attraction(props) {
 		        thumbnailHeight: 80,
 		        caption: props.language === 'TH' ? "ท่าเรือตำมะลัง" 
 		        	: "Tam Ma Lang Pier"
-		},
-		{
-		        src: 'https://img.77jowo.com/large/newscenter_1546251215_249.jpg',
-		        thumbnail: 'https://img.77jowo.com/large/newscenter_1546251215_249.jpg',
-		        thumbnailWidth: 80,
-		        thumbnailHeight: 80,
-		        caption: props.language === 'TH' ? "ล่องแก่งที่น้ำตกวังสายทอง" 
-		        	: "Kayaking @ Wang Sai Thong Waterfall"
 		},
 		{
 		        src: 'https://img.kapook.com/u/2017/pattra/pat%20Feb,%202017/beach03.jpg',

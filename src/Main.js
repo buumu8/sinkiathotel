@@ -6,18 +6,23 @@ import Room from './section/Room.js';
 import Activity from './section/Attraction.js';
 import Contact from './section/Contact.js';
 import Gallery from './section/Gallery.js';
+import Modal from './Modal';
+import shalogo from './img/shalogo.png'
 
 function Main(props) {
 
 	const [language, setLanguage] = useState('EN');
 	const [homeSection, setHomeSection] = useState('welcome flex flex-column w3-animate-opacity');
 	const [section, setSection] = useState('home');
+	const [show, setShow] = useState(true);
 
 	const showSection = (section) => {
+		setShow(false);
 		setHomeSection('dn');
 		setSection('home');
 		if (section === 'home'){
 			setHomeSection('welcome flex flex-column w3-animate-opacity');
+			setShow(true);
 		} else if (section === 'overview'){
 			setSection('overview');
 		} else if (section === 'room'){
@@ -30,6 +35,26 @@ function Main(props) {
 			setSection('contact');
 		}
 	}
+
+	const closeModal = () => {
+	    setShow(false);
+	  }
+
+  const createMarkup = () => {
+
+    return {__html: `
+                   <div id='printContents' className='f7' style="height:100%">
+                   <img src=${shalogo} alt='sha' width='20%' />
+                   	<div>
+                   		โรงแรมสินเกียรติธานี ผ่านการรับรองมาตรฐานความปลอดภัยด้านสุขอนามัย
+                   	</div>
+                   	<div>
+                   		Sinkiat Thani Hotel approved by Amazing Thailand Safety & Health Administration (SHA)
+                   	</div>
+                   </div>`
+            }
+       }
+
 
 	const langageSwitch = () => {
 
@@ -101,6 +126,12 @@ function Main(props) {
 
 	return (
 		<div>
+			<Modal 
+                  show={show} 
+                  handleClose={()=>closeModal()} 
+                  >
+                      <div dangerouslySetInnerHTML={createMarkup()} />
+                </Modal>
 			<div className={homeSection}>
 				{langageSwitch()}
 				<div className='items-center'>

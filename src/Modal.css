@@ -1,0 +1,33 @@
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width:100%;
+  height: 100%;
+  background-color: rgb(0,0,0);
+  background-color: rgba(0,0,0,0.8);
+  font-size: calc(2px + 2vmin);
+}
+
+.modal-main {
+  position:fixed;
+  background-color: #fefefe;
+  width: 80%;
+  height: auto;
+  max-height: 80%;
+  top:70%;
+  left:50%;
+  transform: translate(-50%,-50%);
+  border-radius: 15px;
+  padding: 15px;
+  overflow-y: scroll;
+}
+
+
+.display-block {
+  display: block;
+}
+
+.display-none {
+  display: none;
+}
