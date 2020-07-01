@@ -9,7 +9,7 @@ function Modal(props){
   	return (
   		<div className={showHideClassName}>
 	      <section className="modal-main black">
-	      	<button className='fixed top-2 right-2 bg-transparent flex-left b--black black' id='closeButtonTop' onClick={handleClose}>X</button>
+	      	<button className='fixed top-2 right-2 bg-transparent flex-left b--black black' id='closeButtonTop' onClick={handleClose} title='Click to close'>X</button>
 	        {children}
 	      </section>
 	    </div>

@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import React,{useState,useEffect,useRef} from 'react';
 import './Main.css';
 import logo from './img/logo.png';
 import Overview from './section/overview.js';
@@ -15,6 +15,8 @@ function Main(props) {
 	const [homeSection, setHomeSection] = useState('welcome flex flex-column w3-animate-opacity');
 	const [section, setSection] = useState('home');
 	const [show, setShow] = useState(true);
+
+	const node = useRef();
 
 	const showSection = (section) => {
 		setShow(false);
@@ -36,6 +38,25 @@ function Main(props) {
 		}
 	}
 
+	useEffect(() => {
+	  // add when mounted
+	  document.addEventListener("mousedown", handleClick);
+	  // return function to be called when unmounted
+	  return () => {
+	    document.removeEventListener("mousedown", handleClick);
+	  };
+	}, []);
+
+	const handleClick = e => {
+		  // if (node.current.contains(e.target)) {
+		  //   // inside click
+		  //   setShow(true);
+		  //   return;
+		  // }
+		  // outside click 
+		  setShow(false);
+		};
+
 	const closeModal = () => {
 	    setShow(false);
 	  }
@@ -44,12 +65,12 @@ function Main(props) {
 
     return {__html: `
                    <div id='printContents' className='f7' style="height:100%">
-                   <img src=${shalogo} alt='sha' width='20%' />
+                   <img src=${shalogo} alt='sha' width='30%' height='30%' />
                    	<div>
                    		โรงแรมสินเกียรติธานี ผ่านการรับรองมาตรฐานความปลอดภัยด้านสุขอนามัย
                    	</div>
                    	<div>
-                   		Sinkiat Thani Hotel approved by Amazing Thailand Safety & Health Administration (SHA)
+                   		Sinkiat Thani Hotel is approved by Amazing Thailand Safety & Health Administration (SHA)
                    	</div>
                    </div>`
             }
@@ -127,6 +148,7 @@ function Main(props) {
 	return (
 		<div>
 			<Modal 
+				  ref={node}
                   show={show} 
                   handleClose={()=>closeModal()} 
                   >
