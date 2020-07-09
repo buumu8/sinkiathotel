@@ -302,9 +302,13 @@ function Booknow(props) {
 
 	 const setDates = (start,end)=> {
 	 	setStartDate(start);
-	 	setCheckin(require('dateformat')(new Date(start.toString()),'yyyy-mm-dd'));
+	 	setEndDate(end);
+	 	if(start !== null){
+	 		
+	 		setCheckin(require('dateformat')(new Date(start.toString()),'yyyy-mm-dd'));
+	 	}
 	 	if(end !== null){
-	 		setEndDate(end);
+	 		
 	 		setCheckout(require('dateformat')(new Date(end.toString()),'yyyy-mm-dd'))
 	 	}
 	 	
@@ -397,6 +401,9 @@ function Booknow(props) {
 																							  onDatesChange={({ startDate, endDate }) => setDates(startDate,endDate)} // PropTypes.func.isRequired,
 																							  focusedInput={focusedInput} // PropTypes.oneOf([START_DATE, END_DATE]) or null,
 																							  onFocusChange={focusedInput => setFocusedInput(focusedInput)} // PropTypes.func.isRequired,
+																							  block={true}
+																							  showClearDates={true}
+																							  reopenPickerOnClearDates={true}
 																							/>
 				    										    						</div>
 				    										    					</div>
