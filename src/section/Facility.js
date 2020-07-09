@@ -3,7 +3,7 @@ import React from 'react';
 function Facility(props) {
 
 	return (
-		<div className='facility w3-animate-opacity'>
+		<div className='facility fade-in'>
 		    			{props.langageSwitch()}
 		    			<div className='flex justify-start ma3'>
 		    				<div className='flex flex-row items-center'>
@@ -17,7 +17,7 @@ function Facility(props) {
 				    			</div>
 		    				</div>
 		    			</div>
-		    			<div className='fixed bottom-2 w-100'>
+		    			<div className='fixed bottom-1 w-100'>
 			    			<div className='flex items-center o-100'>
 					    		
 					    	</div>

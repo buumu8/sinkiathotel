@@ -2,7 +2,7 @@ import React from 'react';
 
 function Overview (props) {
 	return (
-		<div className='overview w3-animate-opacity'>
+		<div className='overview fade-in'>
 		    			{props.langageSwitch()}
 		    			<div className='flex justify-start ma3'>
 		    				<div className='flex flex-row items-center'>
@@ -16,7 +16,7 @@ function Overview (props) {
 				    			</div>
 		    				</div>
 		    			</div>
-		    			<div className='fixed bottom-2 w-100'>
+		    			<div className='fixed bottom-1 w-100'>
 			    			<div className='w-100 h-60 bg-black white o-80 dib tc pa3 mt2 mb2 bw2 shadow-5 '>
 				    				<div className='f3 yellow tl'>
 			    					{props.language === 'TH' ? 'ภาพรวม' : props.language === 'CN' ? '概观' : props.language === 'ZN' ? '概觀' : props.language === 'JP' ? '概要' : 'Overview'}

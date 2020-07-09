@@ -201,7 +201,7 @@ function Gallery(props) {
 		}]
 
 	return (
-		<div className='gallery w3-animate-opacity'>
+		<div className='gallery fade-in'>
 		    			{props.langageSwitch()}
 		    			<div className='flex justify-start ma3'>
 		    				<div className='flex flex-row items-center'>
@@ -215,7 +215,7 @@ function Gallery(props) {
 				    			</div>
 		    				</div>
 		    			</div>
-		    			<div className='fixed bottom-2 w-100'>
+		    			<div className='fixed bottom-1 w-100'>
 			    			<div className='w-100 h-60 bg-black white o-80 dib tc pa3 mt2 mb2 bw2 shadow-5 '>
 				    			<div className='f3 yellow tl'>
 			    					{props.language === 'TH' ? 'แกลอรี่' : props.language === 'CN' ? '画廊' : props.language === 'ZN' ? '畫廊' : props.language === 'JP' ? 'ギャラリー' : 'Gallery'}
@@ -223,9 +223,9 @@ function Gallery(props) {
 				    			<div>	
 				    				<Grid 
 				    					images={IMAGES}
-				    					rowHeight='80'
-				    					maxRow='1'
-				    					enableImageSelection='false'
+				    					rowHeight={70}
+				    					maxRow={1}
+				    					enableImageSelection={false}
 				    				/>
 								</div>
 				    		</div>

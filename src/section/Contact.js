@@ -3,7 +3,7 @@ import React from 'react';
 function Contact(props) {
 	const {language} = props;
 	return (
-		<div className='contact w3-animate-opacity'>
+		<div className='contact fade-in'>
 		    			{props.langageSwitch()}
 		    			<div className='flex justify-start ma3'>
 		    				<div className='flex flex-row items-center'>
@@ -17,7 +17,7 @@ function Contact(props) {
 				    			</div>
 		    				</div>
 		    			</div>
-		    			<div className='fixed bottom-2 w-100'>
+		    			<div className='fixed bottom-1 w-100'>
 			    			<div className='w-100 h-60 bg-black white o-80 dib tc pa3 mt2 mb2 bw2 shadow-5 '>
 			    			<div className='f3 yellow tl'>
 			    			{

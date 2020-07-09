@@ -83,7 +83,7 @@ function Attraction(props) {
 		        	: "Scuba Diving in Tarutao National Marine Park"
 		}]
 	return (
-		<div className='attraction w3-animate-opacity'>
+		<div className='attraction fade-in'>
 		    			{props.langageSwitch()}
 		    			<div className='flex justify-start ma3'>
 		    				<div className='flex flex-row items-center'>
@@ -97,7 +97,7 @@ function Attraction(props) {
 				    			</div>
 		    				</div>
 		    			</div>
-		    			<div className='fixed bottom-2 w-100'>
+		    			<div className='fixed bottom-1 w-100'>
 			    			<div className='w-100 h-60 bg-black white o-80 dib tc pa3 mt2 mb2 bw2 shadow-5 '>
 		    					<div className='f3 yellow tl'>
 			    					{props.language === 'TH' ? 'จุดท่องเที่ยว' : props.language === 'CN' ? '景点' : props.language === 'ZN' ? '景點' : props.language === 'JP' ? 'アトラクション' : 'Attraction'}
