@@ -1,5 +1,10 @@
 import React,{useState,useEffect} from 'react';
 import logo from '../img/smalllogo.svg';
+import 'react-dates/initialize';
+import { DateRangePicker } from 'react-dates';
+import moment from "moment";
+import 'react-dates/lib/css/_datepicker.css';
+import './Booknow.css'
 
 function Booknow(props) {
 	var today = new Date();
@@ -15,8 +20,10 @@ function Booknow(props) {
 	const [rooms,setRooms] = useState(1);
 	const [remark,setRemark] = useState('-');
 	const [checked,setChecked] = useState(false);
-
+	const [startdate,setStartDate] = useState(moment());
+	const [enddate,setEndDate] = useState(moment());
 	var dateFormat = require('dateformat');
+	const [focusedInput,setFocusedInput] = useState(null);
 	
 	dateFormat.i18n = props.language === 'TH' ? {
 		    dayNames: [
@@ -267,6 +274,8 @@ function Booknow(props) {
 	  	// document.getElementById('formRemark').value = remark;
 	  	setCheckin(require('dateformat')(tomorrow,'yyyy-mm-dd'));
 	  	setCheckout(require('dateformat')(tomorrow,'yyyy-mm-dd'));
+	  	setStartDate(moment());
+	  	setEndDate(moment());
 	  	setName('');
 	  	setEmail('');
 	  	setTel('');
@@ -275,6 +284,31 @@ function Booknow(props) {
 	  	setRoomtypes('STDT')
 	  	setChecked(false);
 	  }
+
+	 const checkifdateisvalid = (type, e) => {
+	 	var date = new Date(e.target.value);
+
+	 	if(isNaN(date)){
+	 		alert('error')
+	 	}else{
+	 		if(type === 'checkin'){
+		 		setCheckin(require('dateformat')(date,'yyyy-mm-dd'))
+		 	}else if(type === 'checkout'){
+		 		setCheckout(require('dateformat')(date,'yyyy-mm-dd'))
+		 	}
+	 	}
+
+	 }
+
+	 const setDates = (start,end)=> {
+	 	setStartDate(start);
+	 	setCheckin(require('dateformat')(new Date(start.toString()),'yyyy-mm-dd'));
+	 	if(end !== null){
+	 		setEndDate(end);
+	 		setCheckout(require('dateformat')(new Date(end.toString()),'yyyy-mm-dd'))
+	 	}
+	 	
+	 }
 
 	return (
 		<div className='booknow fade-in'>
@@ -341,43 +375,30 @@ function Booknow(props) {
 																		    				}
 				    									    							</select>
 				    									    						</div>
+																				       
 				    									    						<div className='flex flex-row justify-between w-100'>
-				    										    						<div className='flex flex-column w-50'>
+				    										    						<div className='flex flex-column w-100'>
 				    										    							<label className='tl yellow f5 mt2'>
 				    										    								{
-				    									    									props.language === 'TH' ? `เช็คอิน`
-																		    						: props.language === 'JP' ? `チェクイン`
-																		    						: props.language === 'CN' ? `入住`
-																		    						: props.language === 'ZN' ? `入住`
-																		    						: `Check In`
+				    									    									props.language === 'TH' ? `ช่วงเวลาเข้าพัก`
+																		    						: props.language === 'JP' ? `チェクイン & チェクアウト`
+																		    						: props.language === 'CN' ? `入住和退房`
+																		    						: props.language === 'ZN' ? `入住和退房`
+																		    						: `Check-In & Check-Out`
 					    									    							}
 				    										    							</label>
-				    										    							<input 
-				    										    								className='br3 bg-white b--black pa2 w-100' 
-				    										    								id='formCheckin'
-				    										    								type='date' 
-				    										    								min={checkindate} 
-				    										    								onChange={(e)=>setCheckin(require('dateformat')(new Date(e.target.value),'yyyy-mm-dd'))}
-				    										    								onKeyDown={(e)=>e.preventDefault()}
-				    										    								required/>
+				    										    							 <DateRangePicker
+				    										    							  style={{width: "100%"}}
+																				        	  className='w-100 br2 pa2 ma2'
+																							  startDate={startdate} // momentPropTypes.momentObj or null,
+																							  startDateId="STARTDATEID" // PropTypes.string.isRequired,
+																							  endDate={enddate} // momentPropTypes.momentObj or null,
+																							  endDateId="ENDDATEID" // PropTypes.string.isRequired,
+																							  onDatesChange={({ startDate, endDate }) => setDates(startDate,endDate)} // PropTypes.func.isRequired,
+																							  focusedInput={focusedInput} // PropTypes.oneOf([START_DATE, END_DATE]) or null,
+																							  onFocusChange={focusedInput => setFocusedInput(focusedInput)} // PropTypes.func.isRequired,
+																							/>
 				    										    						</div>
-				    										    						<div className='flex flex-column w-50'>
-				    											    						<label className='tl yellow f5 mt2'>{
-				    									    									props.language === 'TH' ? `เช็คเอ้าท์`
-																		    						: props.language === 'JP' ? `チェクアウト`
-																		    						: props.language === 'CN' ? `退房`
-																		    						: props.language === 'ZN' ? `退房`
-																		    						: `Check Out`
-					    									    							}</label>
-				    											    						<input 
-				    											    							className='br3 bg-white b--black pa2 w-100' 
-				    											    							id='formCheckout'
-				    											    							type='date' 
-				    											    							min={checkindate} 
-				    											    							onChange={(e)=>setCheckout(require('dateformat')(new Date(e.target.value),'yyyy-mm-dd'))}
-				    											    							onKeyDown={(e)=>e.preventDefault()}
-				    											    							required/>
-				    											    					</div>
 				    										    					</div>
 				    										    					<div className='flex flex-row justify-between w-100'>
 				    											    					<div className='flex flex-column w-50'>

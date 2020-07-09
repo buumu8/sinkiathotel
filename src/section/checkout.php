@@ -116,7 +116,7 @@
 	// $headers .= 'Cc: contact@sinkiathotel.com' . "\r\n";
 	$headers .= 'Reply-To: contact@sinkiathotel.com' . "\r\n" .
 
-	mail($to,$subject,$message,$headers);
+	mail($to,'TEST'.$subject,$message,$headers);
 }
 
 ?>	
@@ -124,10 +124,10 @@
 		<div class='f3'><?
 			if($charge['status'] == 'successful'){
 				if($_POST['lang'] === 'TH'){
-					print("<div class='f3 fw1'>การจองสำเร็จ, ระบบจะส่งข้อมูลยืนยันการจองไปยังอีเมล ".$_POST['guestEmail']." โดยอัตโนมัติ</div>
+					print("<div class='f3 fw1'>TEST การจองสำเร็จ, ระบบจะส่งข้อมูลยืนยันการจองไปยังอีเมล ".$_POST['guestEmail']." โดยอัตโนมัติ</div>
 					<div class='f5 gray'>หากไม่ได้รับอีเมลกรุณาติดต่อ <a href='mailto:contact@sinkiathotel.com'>contact@sinkiathotel.com</a></div>");
 				}else{
-					print("<div class='f3 fw1'>Booking Success, the system will send confirmation email to ".$_POST['guestEmail']."</div>
+					print("<div class='f3 fw1'>TEST Booking Success, the system will send confirmation email to ".$_POST['guestEmail']."</div>
 					<div class='f5 gray'>If email not received please contact: <a href='mailto:contact@sinkiathotel.com'>contact@sinkiathotel.com</a> for more information</div>");
 				}
 			}else{
