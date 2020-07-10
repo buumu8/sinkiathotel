@@ -204,7 +204,7 @@
 		</div>
 	</div>
 	<div class='ma2'>
-		<a class='no-underline bg-yellow b--yellow black br2 ma2 pa2' href='https://www.sinkiathotel.com' alt='sinkiathotel.com'>
+		<a class='no-underline bg-yellow b--yellow black br2 ma2 pa2' href='https://test.sinkiathotel.com' alt='sinkiathotel.com'>
 			<? if($_POST['lang'] === 'TH'){
 				echo "ย้อนกลับ";
 			}else{

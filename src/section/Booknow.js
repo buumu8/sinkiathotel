@@ -4,6 +4,7 @@ import 'react-dates/initialize';
 import { DateRangePicker } from 'react-dates';
 import moment from "moment";
 import 'react-dates/lib/css/_datepicker.css';
+import BooknowModal from './BooknowModal';
 import './Booknow.css'
 
 function Booknow(props) {
@@ -24,6 +25,8 @@ function Booknow(props) {
 	const [enddate,setEndDate] = useState(moment());
 	var dateFormat = require('dateformat');
 	const [focusedInput,setFocusedInput] = useState(null);
+
+	const [showModal, setShowModal] = useState(false);
 	
 	dateFormat.i18n = props.language === 'TH' ? {
 		    dayNames: [
@@ -167,6 +170,9 @@ function Booknow(props) {
     						: props.language === 'ZN' ? require('dateformat')(new Date(checkoutdate),'yyyy年 mmmm d號 (dddd)')
     						: require('dateformat')(new Date(checkoutdate),'dddd, mmmm d, yyyy')
 	useEffect(()=>{
+		if(showModal){
+			setShowModal(true);
+		}
 		if(show && checked){
 			const {OmiseCard} = window;
 				OmiseCard.configure({
@@ -242,7 +248,7 @@ function Booknow(props) {
 
 					OmiseCard.attach();
 				}
-	},[show,roomprice,props.language,checked]);
+	},[show,roomprice,props.language,checked,showModal]);
 
 	 const validateForm = () => {
 
@@ -285,21 +291,6 @@ function Booknow(props) {
 	  	setChecked(false);
 	  }
 
-	 const checkifdateisvalid = (type, e) => {
-	 	var date = new Date(e.target.value);
-
-	 	if(isNaN(date)){
-	 		alert('error')
-	 	}else{
-	 		if(type === 'checkin'){
-		 		setCheckin(require('dateformat')(date,'yyyy-mm-dd'))
-		 	}else if(type === 'checkout'){
-		 		setCheckout(require('dateformat')(date,'yyyy-mm-dd'))
-		 	}
-	 	}
-
-	 }
-
 	 const setDates = (start,end)=> {
 	 	setStartDate(start);
 	 	setEndDate(end);
@@ -313,6 +304,25 @@ function Booknow(props) {
 	 	}
 	 	
 	 }
+
+	const closeModal = () => {
+	    setShowModal(false);
+	  }
+
+    const createMarkup = () => {
+    	var modalContent = '';
+    	if(props.language === 'TH'){
+    		modalContent = ``
+    	}else{
+    		modalContent = ``
+    	}
+    	return {__html: modalContent }
+       }
+
+       const showAgreementModal = () => {
+       		setShowModal(true);
+       		return false;
+       }
 
 	return (
 		<div className='booknow fade-in'>
@@ -338,7 +348,7 @@ function Booknow(props) {
 			    						: props.language === 'CN' ? `订房`
 			    						: props.language === 'ZN' ? `訂房`
 			    						: `Make a reservation`
-			    					}
+			    					} (TEST)
 			    				</div>
 				    				{ !show ? <div className='w-100'>
 				    								    					<form className='flex flex-row items-center'>
@@ -392,7 +402,6 @@ function Booknow(props) {
 					    									    							}
 				    										    							</label>
 				    										    							 <DateRangePicker
-				    										    							  style={{width: "100%"}}
 																				        	  className='w-100 br2 pa2 ma2'
 																							  startDate={startdate} // momentPropTypes.momentObj or null,
 																							  startDateId="STARTDATEID" // PropTypes.string.isRequired,
@@ -402,8 +411,6 @@ function Booknow(props) {
 																							  focusedInput={focusedInput} // PropTypes.oneOf([START_DATE, END_DATE]) or null,
 																							  onFocusChange={focusedInput => setFocusedInput(focusedInput)} // PropTypes.func.isRequired,
 																							  block={true}
-																							  showClearDates={true}
-																							  reopenPickerOnClearDates={true}
 																							/>
 				    										    						</div>
 				    										    					</div>
@@ -653,13 +660,12 @@ function Booknow(props) {
 						    									    							}</div>
 						    								<div className='flex flex-row'>
 						    									<input className='ma2' type='checkbox' id='agreementBox' value='agree' onClick={()=>handleAgreementCheckBox()} required />
-						    									
 						    									{
-						    										props.language === 'TH' ? <label id='agreementLabel'>ข้าพเจ้าได้อ่านและยอมรับ<a href='/' alt='term'>ข้อตกลงการใช้งาน</a>แล้ว</label>
-										    						: props.language === 'JP' ? <label id='agreementLabel'><a href='/' alt='term'>利用規約</a>に読み、同意する</label>
-										    						: props.language === 'CN' ? <label id='agreementLabel'>我已认真阅读并同意<a href='/' alt='term'>用户条款</a></label>
-										    						: props.language === 'ZN' ? <label id='agreementLabel'>我已認真閱讀並同意<a href='/' alt='term'>用戶條款</a></label>
-										    						: <label id='agreementLabel'>I've read and agree to <a href='/' alt='term'>terms & condition</a></label>
+						    										props.language === 'TH' ? <label id='agreementLabel'>ข้าพเจ้าได้อ่านและยอมรับ<button className='bg-transparent b--transparent white underline' type='button' onClick={()=>showAgreementModal()}>ข้อตกลงการใช้งาน</button></label>
+										    						: props.language === 'JP' ? <label id='agreementLabel'><button className='bg-transparent b--transparent white underline' type='button' onClick={()=>showAgreementModal()}>利用規約</button>に読み、同意する</label>
+										    						: props.language === 'CN' ? <label id='agreementLabel'>我已认真阅读并同意<button className='bg-transparent b--transparent white underline' type='button' onClick={()=>showAgreementModal()}>用户条款</button></label>
+										    						: props.language === 'ZN' ? <label id='agreementLabel'>我已認真閱讀並同意<button className='bg-transparent b--transparent white underline' type='button' onClick={()=>showAgreementModal()}>用戶條款</button></label>
+										    						: <label id='agreementLabel'>I've read and agree to <button className='bg-transparent b--transparent white underline' type='button' onClick={()=>showAgreementModal()}>terms & condition</button></label>
 										    					}
 						    								</div>
 					                   						<input className='br3 b--yellow bg-yellow black ml2' type='submit' id='checkout-button' value={
@@ -680,6 +686,13 @@ function Booknow(props) {
 				    								</div>
 				    				}
 				    		</div>
+				    		<BooknowModal 
+				                  show={showModal} 
+				                  handleClose={()=>closeModal()} 
+				                  language={props.language}
+				                  >
+				                    <div dangerouslySetInnerHTML={createMarkup()} />
+				            </BooknowModal>
 			    		</div>
 				    </div>
 	);
