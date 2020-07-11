@@ -1,5 +1,5 @@
 import React,{useState,useEffect} from 'react';
-import logo from '../img/smalllogo.svg';
+// import logo from '../img/smalllogo.svg';
 import 'react-dates/initialize';
 import { DateRangePicker } from 'react-dates';
 import moment from "moment";
@@ -230,7 +230,6 @@ function Booknow(props) {
 			    						: 'en'),
 					  frameLabel: 'Sinkiat Thani Hotel',
 					  defaultPaymentMethod: "credit_card",
-					  return_uri: "https://www.sinkiathotel.com/checkout.php",
 					});
 		
 					// // OmiseCard.configureButton('#checkout-button', {
@@ -669,7 +668,7 @@ function Booknow(props) {
 										    					}
 						    								</div>
 					                   						<input className='br3 b--yellow bg-yellow black ml2' type='submit' id='checkout-button' value={
-					                   							props.language === 'TH' ? `ชำระเงิน`
+					                   							props.language === 'TH' ? `ชำระเงินด้วยบัตรเครดิต/เดบิต`
 																			    						: props.language === 'JP' ? `支払い`
 																			    						: props.language === 'CN' ? `付款`
 																			    						: props.language === 'ZN' ? `付款`

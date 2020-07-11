@@ -33,6 +33,14 @@
 		height: 95vh;
 		font-size: calc(2px + 2vmin);
 	}
+	.booknow {
+		background-image: url('./img/twinbed.jpg');
+		background-size: 100vw;
+		background-repeat: no-repeat;
+		background-position: 50% 50%;
+		height: 95vh;
+		font-size: calc(2px + 2vmin);
+	}
 	.gallery {
 		background-image: url('./img/doublebed3.jpg');
 		background-size: 100vw;
@@ -82,6 +90,13 @@
 		font-size: calc(5px + 2vmin);
 	}
 	.attraction {
+		background-image: url('./img/twinbed.jpg');
+		background-size: 100vw;
+		background-repeat: no-repeat;
+		height: 95vh;
+		font-size: calc(5px + 2vmin);
+	}
+	.booknow {
 		background-image: url('./img/twinbed.jpg');
 		background-size: 100vw;
 		background-repeat: no-repeat;

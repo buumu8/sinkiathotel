@@ -8,8 +8,10 @@ function App() {
   return (
     <div className="App">
       <Main />
-      <div className='footer'>
+      <div className='footer tc flex items-end w-100 justify-center'>
+      	<div className='tc'>
           All Right Reserved © 2020. Sinkiat Thani Hotel™. <a href='http://www.sinkiathotel.com'>www.sinkiathotel.com</a>, <a href='tel:+66074-711-336'>Tel: +66 074-711336</a>, Email: <a href='mailto:contact@sinkiathotel.com'>contact@sinkiathotel.com</a>
+      	</div>
       </div>
     </div>
   );

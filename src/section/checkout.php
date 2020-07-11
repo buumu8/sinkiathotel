@@ -30,7 +30,8 @@
 	  'amount' => $_POST['guestTotal'] * 100,
 	  'currency' => 'thb',
 	  'card' => $_POST["omiseToken"],
-	  'description' =>  $_POST["name"]."_".$_POST["email"]."_".$_POST["type"]."_".$_POST["guestCheckin"]."_".$_POST["days"]
+	  'description' =>  $_POST["name"]."_".$_POST["email"]."_".$_POST["type"]."_".$_POST["guestCheckin"]."_".$_POST["days"],
+	  'return_uri' => 'https://www.sinkiathotel.com/complete.php'
 	  
 	));
 

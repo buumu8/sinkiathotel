@@ -1,4 +1,4 @@
-import React,{useState,useEffect,useRef} from 'react';
+import React,{useState} from 'react';
 import './Main.css';
 import logo from './img/logo.png';
 import Overview from './section/overview.js';
@@ -6,8 +6,10 @@ import Room from './section/Room.js';
 import Activity from './section/Attraction.js';
 import Contact from './section/Contact.js';
 import Gallery from './section/Gallery.js';
+import Booknow from './section/Booknow.js';
 import Modal from './Modal';
 import shalogo from './img/shalogo.png'
+
 
 function Main(props) {
 
@@ -15,8 +17,17 @@ function Main(props) {
 	const [homeSection, setHomeSection] = useState('welcome flex flex-column w3-animate-opacity');
 	const [section, setSection] = useState('home');
 	const [show, setShow] = useState(true);
-
-	const node = useRef();
+	const [modalMarkup] = useState(`
+                   <div id='printContents' className='f7' style="height:100%">
+                   <img src=${shalogo} alt='sha' width='30%' height='30%' />
+                   	<div>
+                   		โรงแรมสินเกียรติธานี ผ่านการรับรองมาตรฐานความปลอดภัยด้านสุขอนามัย
+                   	</div>
+                   	<div>
+                   		Sinkiat Thani Hotel is approved by Amazing Thailand Safety & Health Administration (SHA)
+                   	</div>
+                   	<div><b>Welcome to TEST Site!</b></div>
+                   </div>`);
 
 	const showSection = (section) => {
 		setShow(false);
@@ -35,44 +46,18 @@ function Main(props) {
 			setSection('attraction');
 		} else if (section === 'contact'){
 			setSection('contact');
+		} else if (section === 'booknow'){
+			setSection('booknow');
 		}
 	}
-
-	useEffect(() => {
-	  // add when mounted
-	  document.addEventListener("mousedown", handleClick);
-	  // return function to be called when unmounted
-	  return () => {
-	    document.removeEventListener("mousedown", handleClick);
-	  };
-	}, []);
-
-	const handleClick = e => {
-		  // if (node.current.contains(e.target)) {
-		  //   // inside click
-		  //   setShow(true);
-		  //   return;
-		  // }
-		  // outside click 
-		  setShow(false);
-		};
 
 	const closeModal = () => {
 	    setShow(false);
 	  }
 
-  const createMarkup = () => {
+    const createMarkup = () => {
 
-    return {__html: `
-                   <div id='printContents' className='f7' style="height:100%">
-                   <img src=${shalogo} alt='sha' width='30%' height='30%' />
-                   	<div>
-                   		โรงแรมสินเกียรติธานี ผ่านการรับรองมาตรฐานความปลอดภัยด้านสุขอนามัย
-                   	</div>
-                   	<div>
-                   		Sinkiat Thani Hotel is approved by Amazing Thailand Safety & Health Administration (SHA)
-                   	</div>
-                   </div>`
+    return {__html: modalMarkup
             }
        }
 
@@ -131,15 +116,20 @@ function Main(props) {
 				    		onClick={()=>showSection('gallery')}>
 				    		{language === 'TH' ? 'แกลอรี่' : language === 'CN' ? '画廊' : language === 'ZN' ? '畫廊' : language === 'JP' ? 'ギャラリー' : 'Gallery'}
 				    	</div>
-				    	<div 
-				    		className={`${section === 'attraction' ? 'bg-black yellow' : 'bg-yellow black grow'} dib tc dib br3 pa2 ma2 bw2 shadow-5 o-80`}
-				    		onClick={()=>showSection('attraction')}>
-				    		{language === 'TH' ? 'จุดท่องเที่ยว' : language === 'CN' ? '景点' : language === 'ZN' ? '景點' : language === 'JP' ? 'アトラクション' : 'Attraction'}
-				    	</div>
+				    	{/*<div 
+				    					    		className={`${section === 'attraction' ? 'bg-black yellow' : 'bg-yellow black grow'} dib tc dib br3 pa2 ma2 bw2 shadow-5 o-80`}
+				    					    		onClick={()=>showSection('attraction')}>
+				    					    		{language === 'TH' ? 'จุดท่องเที่ยว' : language === 'CN' ? '景点' : language === 'ZN' ? '景點' : language === 'JP' ? 'アトラクション' : 'Attraction'}
+				    					    	</div>*/}
 				    	<div 
 				    		className={`${section === 'contact' ? 'bg-black yellow' : 'bg-yellow black grow'} dib tc dib br3 pa2 ma2 bw2 shadow-5 o-80`}
 				    		onClick={()=>showSection('contact')}>
 				    		{language === 'TH' ? 'ติดต่อ' : language === 'CN' ? '联系' : language === 'ZN' ? '聯繫' : language === 'JP' ? '連絡' : 'Contact'}
+				    	</div>
+				    	<div 
+				    		className={`${section === 'booknow' ? 'bg-black yellow' : 'bg-yellow black grow'} dib tc dib br3 pa2 ma2 bw2 shadow-5 o-80`}
+				    		onClick={()=>showSection('booknow')}>
+				    		{language === 'TH' ? 'จองห้องพัก' : language === 'CN' ? '订房' : language === 'ZN' ? '訂房' : language === 'JP' ? '予約' : 'Book Now'}
 				    	</div>
 				    </div>
 			);
@@ -148,18 +138,19 @@ function Main(props) {
 	return (
 		<div>
 			<Modal 
-				  ref={node}
                   show={show} 
                   handleClose={()=>closeModal()} 
+                  onSubmit={()=>showSection('booknow')}
+                  buttonText='จองห้องพัก | Book Now'
                   >
                       <div dangerouslySetInnerHTML={createMarkup()} />
-                </Modal>
+            </Modal>
 			<div className={homeSection}>
 				{langageSwitch()}
 				<div className='items-center'>
 					<a
 							className='no-underline bg-black yellow tc dib br3 pa3 mt2 mb2 bw2 shadow-5 o-80'
-							href='http://www.sinkiathotel.com'>
+							href='https://test.sinkiathotel.com'>
 							<img className='o-100 w5' src={logo} alt='Sinkiat Thani Hotel'/>
 				    </a>
 				    {contentSwitch()}
@@ -176,6 +167,8 @@ function Main(props) {
 	    			<Activity contentSwitch={contentSwitch} langageSwitch={langageSwitch} showSection={showSection} logo={logo} language={language}/> : 
 			    section === 'contact' ? 
 			   	 	<Contact contentSwitch={contentSwitch} langageSwitch={langageSwitch} showSection={showSection} logo={logo} language={language}/> : 
+	    		section === 'booknow' ? 
+			   	 	<Booknow contentSwitch={contentSwitch} langageSwitch={langageSwitch} showSection={showSection} logo={logo} language={language}/> : 
 	    		 ''
 		    }
 		</div>
