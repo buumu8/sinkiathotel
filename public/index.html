@@ -5,6 +5,7 @@
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
+
     <meta
       name="Sinkiat Thani Hotel"
       content="Sinkiat Thni Hotel, 50 Buriwanich rd., Phiman, Mueang, Satun, Thailand. Tel: +66 074 711 336"
@@ -24,7 +25,30 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <title>โรงแรมสินเกียรติธานี Sinkiat Thani Hotel</title>
+    <!-- Primary Meta Tags -->
+    <title>Sinkiat Thani Hotel โรงแรมสินเกียรติธานี</title>
+    <meta name="title" content="Sinkiat Thani Hotel โรงแรมสินเกียรติธานี">
+    <meta name="description" content="At the centre of Satun, Thailand. Nearby night market. Easy Access.
+
+    โรงแรมใจกลางเมืองสตูล ใกล้กับตลาดโต้รุ่งและถนนคนเดิน เดินทางสะดวก">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://www.sinkiathotel.com/">
+    <meta property="og:title" content="Sinkiat Thani Hotel โรงแรมสินเกียรติธานี">
+    <meta property="og:description" content="At the centre of Satun, Thailand. Nearby night market. Easy Access.
+
+    โรงแรมใจกลางเมืองสตูล ใกล้กับตลาดโต้รุ่งและถนนคนเดิน เดินทางสะดวก">
+    <meta property="og:image" content="http://www.sinkiathotel.com/images/doublebed2_s.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="http://www.sinkiathotel.com/">
+    <meta property="twitter:title" content="Sinkiat Thani Hotel โรงแรมสินเกียรติธานี">
+    <meta property="twitter:description" content="At the centre of Satun, Thailand. Nearby night market. Easy Access.
+
+    โรงแรมใจกลางเมืองสตูล ใกล้กับตลาดโต้รุ่งและถนนคนเดิน เดินทางสะดวก">
+    <meta property="twitter:image" content="http://www.sinkiathotel.com/images/doublebed2_s.jpg">
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
@@ -40,5 +64,29 @@
       To create a production bundle, use `npm run build` or `yarn build`.
     -->
     <script type="text/javascript" src="https://cdn.omise.co/omise.js"></script>
+    <!-- Load Facebook SDK for JavaScript -->
+      <div id="fb-root"></div>
+      <script>
+        window.fbAsyncInit = function() {
+          FB.init({
+            xfbml            : true,
+            version          : 'v7.0'
+          });
+        };
+
+        (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        js = d.createElement(s); js.id = id;
+        js.src = 'https://connect.facebook.net/en_US/sdk/xfbml.customerchat.js';
+        fjs.parentNode.insertBefore(js, fjs);
+      }(document, 'script', 'facebook-jssdk'));</script>
+
+      <!-- Your Chat Plugin code -->
+      <div class="fb-customerchat"
+        attribution=setup_tool
+        page_id="125471566227"
+        theme_color="#ffc300">
+      </div>
   </body>
 </html>

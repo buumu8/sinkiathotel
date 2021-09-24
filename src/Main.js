@@ -1,4 +1,4 @@
-import React,{useState} from 'react';
+import React,{useState,useRef} from 'react';
 import './Main.css';
 import logo from './img/logo.png';
 import Overview from './section/overview.js';
@@ -26,8 +26,10 @@ function Main(props) {
                    	<div>
                    		Sinkiat Thani Hotel is approved by Amazing Thailand Safety & Health Administration (SHA)
                    	</div>
-                   	<div><b>Welcome to TEST Site!</b></div>
+                   	<div className='f1'><b>รับสิทธิ์ส่วนลดค่าที่พักในโครงการ "เราที่ยวด้วยกัน" ตั้งแต่วันนี้ - 31 ม.ค. 65</b></div>
                    </div>`);
+
+	const node = useRef();
 
 	const showSection = (section) => {
 		setShow(false);
@@ -126,11 +128,16 @@ function Main(props) {
 				    		onClick={()=>showSection('contact')}>
 				    		{language === 'TH' ? 'ติดต่อ' : language === 'CN' ? '联系' : language === 'ZN' ? '聯繫' : language === 'JP' ? '連絡' : 'Contact'}
 				    	</div>
-				    	<div 
-				    		className={`${section === 'booknow' ? 'bg-black yellow' : 'bg-yellow black grow'} dib tc dib br3 pa2 ma2 bw2 shadow-5 o-80`}
-				    		onClick={()=>showSection('booknow')}>
-				    		{language === 'TH' ? 'จองห้องพัก' : language === 'CN' ? '订房' : language === 'ZN' ? '訂房' : language === 'JP' ? '予約' : 'Book Now'}
-				    	</div>
+				    	<a 
+				    		className={`bg-yellow black grow dib tc dib br3 pa2 ma2 bw2 shadow-5 o-80 no-underline`}
+				    		href='/cafe'>
+				    		{language === 'TH' ? 'คาเฟ่' : language === 'CN' ? '咖啡店' : language === 'ZN' ? '咖啡店' : language === 'JP' ? 'カフェ' : 'Café'}
+				    	</a>
+				    	{/*<div 
+				    					    		className={`${section === 'booknow' ? 'bg-black yellow' : 'bg-yellow black grow'} dib tc dib br3 pa2 ma2 bw2 shadow-5 o-80`}
+				    					    		onClick={()=>showSection('booknow')}>
+				    					    		{language === 'TH' ? 'จองห้องพัก' : language === 'CN' ? '订房' : language === 'ZN' ? '訂房' : language === 'JP' ? '予約' : 'Book Now'}
+				    					    	</div>*/}
 				    </div>
 			);
 	}
@@ -138,19 +145,19 @@ function Main(props) {
 	return (
 		<div>
 			<Modal 
+				  ref={node}
                   show={show} 
                   handleClose={()=>closeModal()} 
-                  onSubmit={()=>showSection('booknow')}
-                  buttonText='จองห้องพัก | Book Now'
+                  buttonText='รับสิทธิ์ "เราเที่ยวด้วยกัน"'
                   >
                       <div dangerouslySetInnerHTML={createMarkup()} />
-            </Modal>
+                </Modal>
 			<div className={homeSection}>
 				{langageSwitch()}
 				<div className='items-center'>
 					<a
 							className='no-underline bg-black yellow tc dib br3 pa3 mt2 mb2 bw2 shadow-5 o-80'
-							href='https://test.sinkiathotel.com'>
+							href='https://www.sinkiathotel.com'>
 							<img className='o-100 w5' src={logo} alt='Sinkiat Thani Hotel'/>
 				    </a>
 				    {contentSwitch()}

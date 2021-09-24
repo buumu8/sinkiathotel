@@ -91,7 +91,7 @@ function Room(props) {
 				    						Offering river and city views, 
 				    						room has double bed or twin bed and bathroom with bathtub and shower.
 				    						All room are equiped with TV, refridgerator, and internet access. 
-				    						Room rate (Double/Twin) starts at 680 - 1,100.- Baht/night.For Extension Bed add 200.-/bed. For breakfast add 100.-/person.
+				    						Room rate (Double/Twin) starts at 790 - 1,100.- Baht/night.For Extension Bed add 200.-/bed. For breakfast add 100.-/person.
 				    						</div>
 				    						<div className='tl'>**Free bed extension for 1 child (Age below 12 year old, when checkin with adult)**</div>
 				    						<div className='tl'>Check-in : from 2pm</div>
@@ -105,34 +105,63 @@ function Room(props) {
 					    					<div className='flex flex-row justify-end'>
 					    						<div>
 							    					<div className='f6 yellow tr '>ตั้งแต่</div>
-							    					<div className='f3 v-mid yellow'>680 บาท</div>
+							    					<div className='f3 v-mid yellow'>790 บาท</div>
 						    					</div>
-						    					<button className='f4 no-underline bg-yellow black grow dib tc dib br3 pa2 ma2 bw2 shadow-5 b--black' onClick={()=>props.showSection('booknow')}><b>จองห้องพัก</b></button>
+						    					
+						    					{
+						    						/*
+						    						<button className='f4 no-underline bg-yellow black grow dib tc dib br3 pa2 ma2 bw2 shadow-5 b--black' onClick={()=>props.showSection('booknow')}><b>จองห้องพัก</b></button>
+						    						*/
+						    					}
+						    					<a href='mailto:contact@sinkiathotel.com?cc=sinkiatfront@gmail.com&subject=จองห้องพัก' className='no-underline flex-start br3 pa2 ma3 bg-yellow b--yellow' id='submitButton' >จองห้องพัก</a>
 					    					</div>
 					    				: props.language === 'JP' ? 
 					    					<div className='flex flex-row items-end justify-end'>
-					    						<div className='f3 yellow'>680バーツ</div>
+					    						<div className='f3 yellow'>790バーツ</div>
 						    					<div className='f6 yellow tr '>から</div>
-						    					<button className='f4 no-underline bg-yellow black grow dib tc dib br3 pa2 ma2 bw2 shadow-5 b--black' onClick={()=>props.showSection('booknow')}><b>要約する</b></button>
+						    					
+						    					{
+						    						/*
+						    						<button className='f4 no-underline bg-yellow black grow dib tc dib br3 pa2 ma2 bw2 shadow-5 b--black' onClick={()=>props.showSection('booknow')}><b>要約する</b></button>
+						    						*/
+						    					}
+						    					<a href='mailto:contact@sinkiathotel.com?cc=sinkiatfront@gmail.com&subject=จองห้องพัก' className='no-underline flex-start br3 pa2 ma3 bg-yellow b--yellow' id='submitButton' >要約する</a>
 					    					</div>
 			    						: props.language === 'CN' ? 
 			    							<div className='flex flex-row justify-end'>
 						    					<div className='f6 yellow tr '>从</div>
-						    					<div className='f3 yellow'>680泰铢</div>
-						    					<button className='f4 no-underline bg-yellow black grow dib tc dib br3 pa2 ma2 bw2 shadow-5 b--black' onClick={()=>props.showSection('booknow')}><b>订房</b></button>
+						    					<div className='f3 yellow'>790泰铢</div>
+						    					
+						    					{
+						    						/*
+						    						<button className='f4 no-underline bg-yellow black grow dib tc dib br3 pa2 ma2 bw2 shadow-5 b--black' onClick={()=>props.showSection('booknow')}><b>订房</b></button>
+						    						*/
+						    					}
+						    					<a href='mailto:contact@sinkiathotel.com?cc=sinkiatfront@gmail.com&subject=จองห้องพัก' className='no-underline flex-start br3 pa2 ma3 bg-yellow b--yellow' id='submitButton' >订房</a>
 					    					</div>
 			    						: props.language === 'ZN' ? 
 			    							<div className='flex flex-row justify-end'>
 						    					<div className='f6 yellow tr '>從</div>
-						    					<div className='f3 yellow'>680泰銖</div>
-						    					<button className='f4 no-underline bg-yellow black grow dib tc dib br3 pa2 ma2 bw2 shadow-5 b--black' onClick={()=>props.showSection('booknow')}><b>訂房</b></button>
+						    					<div className='f3 yellow'>790泰銖</div>
+						    					
+						    					{
+						    						/*
+						    						<button className='f4 no-underline bg-yellow black grow dib tc dib br3 pa2 ma2 bw2 shadow-5 b--black' onClick={()=>props.showSection('booknow')}><b>訂房</b></button>
+						    						*/
+						    					}
+						    					<a href='mailto:contact@sinkiathotel.com?cc=sinkiatfront@gmail.com&subject=จองห้องพัก' className='no-underline flex-start br3 pa2 ma3 bg-yellow b--yellow' id='submitButton' >訂房</a>
 					    					</div>
 					    					: <div className='flex flex-row justify-end'>
 					    						<div>
 							    					<div className='f6 yellow tr '>from</div>
-							    					<div className='f3 yellow'>THB 680</div>
+							    					<div className='f3 yellow'>THB 790</div>
 						    					</div>
-						    					<button className='f4 no-underline bg-yellow black grow dib tc dib br3 pa2 ma2 bw2 shadow-5 b--black' onClick={()=>props.showSection('booknow')}><b>Book Now</b></button>
+						    					{
+						    						/*
+						    						<button className='f4 no-underline bg-yellow black grow dib tc dib br3 pa2 ma2 bw2 shadow-5 b--black' onClick={()=>props.showSection('booknow')}><b>Book Now</b></button>
+						    						*/
+						    					}
+						    					<a href='mailto:contact@sinkiathotel.com?cc=sinkiatfront@gmail.com&subject=จองห้องพัก' className='no-underline flex-start br3 pa2 ma3 bg-yellow b--yellow' id='submitButton' >Book Now</a>
 					    					</div>
 					    			}
 				    		</div>

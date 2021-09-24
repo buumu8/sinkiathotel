@@ -299,10 +299,13 @@ function BooknowModal(props){
 									<p><b>Our purpose on processing of your information</b></p>
 									<p>The Processing of your information means any operation or set of operations which is performed on your information whether or not by automated means.</p>
 									<table className='ba'>
+										<thead>
 										<tr>
 											<th className='ba'>Type of information</th>
 											<th className='ba'>Purposes of the processing</th>
 										</tr>
+										</thead>
+										<tbody>
 										<tr>
 											<td className='ba'>
 												<p>Personal information</p>
@@ -373,14 +376,18 @@ for the purpose of our internal operations, figuring out troubleshooting, data a
 												<p>The website will use the information that cookies have gathered for statistical analysis or other activities of us to further improve the company’s products and services</p>
 											</td>
 										</tr>
+										</tbody>
 									</table>
 									<p><b>Period of information retention</b></p>
 									<p>We will retain your information according to the period as specified in the table below. However, you have the right to inform us of your intention to erase your information at any time.</p>
 									<table className='ba'>
+										<thead>
 										<tr>
 											<th className='ba'>Type of information</th>
 											<th className='ba'>Period of Retention</th>
 										</tr>
+										</thead>
+										<tbody>
 										<tr>
 											<td className='ba'>
 												<p>Personal information</p>
@@ -439,6 +446,7 @@ for the purpose of our internal operations, figuring out troubleshooting, data a
 												<p>Upon your request to erase the information</p>
 											</td>
 										</tr>
+										</tbody>
 									</table>
 									<p><b>Sharing of your information</b></p>
 									<p>With your consent to transfer your information, we may share your information to certain third parties which shall have its standard of Privacy Policy similar to our Privacy Policy as specified in the following;</p>

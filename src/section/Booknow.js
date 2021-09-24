@@ -1,5 +1,5 @@
 import React,{useState,useEffect} from 'react';
-// import logo from '../img/smalllogo.svg';
+import logo from '../img/smalllogo.svg';
 import 'react-dates/initialize';
 import { DateRangePicker } from 'react-dates';
 import moment from "moment";
@@ -96,10 +96,13 @@ function Booknow(props) {
 	var roomPrices = [
 		{key: 'STDT',price: 790 },
 		{key: 'STDTB',price: 990},
-		{key: 'STDTBD',price: 1290},
+		{key: 'STDTBD',price: 1490},
 		{key: 'STDD',price: 790 },
 		{key: 'STDDB',price: 990},
-		{key: 'STDDBD',price: 1290},
+		{key: 'STDDBD',price: 1490},
+		{key: 'CLST',price: 680 },
+		{key: 'CLSTB',price: 880},
+		{key: 'CLSTBD',price: 1380},
 	];
 
 	var roomtypesEN = [
@@ -109,6 +112,9 @@ function Booknow(props) {
 		{key: 'STDD',name: 'Standard Double Room (2 guests)'},
 		{key: 'STDDB',name: 'Standard Double Room with Breakfast (2 guests)'},
 		{key: 'STDDBD',name: 'Standard Double Room with Breakfast and Dinner (2 guests)'},
+		{key: 'CLST',name: 'Classic Twins Room (2 guests)'},
+		{key: 'CLSTB',name: 'Classic Twins Room with Breakfast (2 guests)'},
+		{key: 'CLSTBD',name: 'Classic Twins Room with Breakfast and Dinner (2 guests)'},
 	];
 
 	var roomtypesTH = [
@@ -118,6 +124,9 @@ function Booknow(props) {
 		{key: 'STDD',name: 'ห้องมาตรฐาน เตียงเดี่ยว รวมอาหารเช้า (2 ท่าน)'},
 		{key: 'STDDB',name: 'ห้องมาตรฐาน เตียงเดี่ยว รวมอาหารเช้า (2 ท่าน)'},
 		{key: 'STDDBD',name: 'ห้องมาตรฐาน เตียงเดี่ยว รวมอาหารเช้า และ อาหารเย็น (2 ท่าน)'},
+		{key: 'CLST',name: 'ห้องคลาสสิค เตียงแฝด (2 ท่าน)' },
+		{key: 'CLSTB',name: 'ห้องคลาสสิค เตียงแฝด รวมอาหารเช้า (2 ท่าน)'},
+		{key: 'CLSTBD',name: 'ห้องคลาสสิค เตียงแฝด รวมอาหารเช้า และ อาหารเย็น (2 ท่าน)'},
 	];
 
 	var roomtypesJP = [
@@ -127,6 +136,9 @@ function Booknow(props) {
 		{key: 'STDD',name: '基準室 ダブルベッド　（二人）'},
 		{key: 'STDDB',name: '基準室 ダブルベッド 朝ご飯付き　（二人）'},
 		{key: 'STDDBD',name: '基準室 ダブルベッド 朝ご飯、夕食付き　（二人）'},
+		{key: 'CLST',name: 'クラシック ツインベッド　（二人）' },
+		{key: 'CLSTB',name: 'クラシック ツインベッド 朝ご飯付き　（二人）'},
+		{key: 'CLSTBD',name: 'クラシック ツインベッド 朝ご飯、夕食付き（二人）'},
 	];
 
 	var roomtypesCN = [
@@ -136,6 +148,9 @@ function Booknow(props) {
 		{key: 'STDD',name: '标准房 双人床 （两人）'},
 		{key: 'STDDB',name: '标准房 双人床 包早餐 （两人）'},
 		{key: 'STDDBD',name: '标准房 双人床 包早餐和晚餐（两人）'},
+		{key: 'CLST',name: '经典式 两张单人床 （两人）' },
+		{key: 'CLSTB',name: '经典式 两张单人床 包早餐（两人）'},
+		{key: 'CLSTBD',name: '经典式 两张单人床  包早餐和晚餐（两人）'},
 	];
 
 	var roomtypesZN = [
@@ -145,6 +160,9 @@ function Booknow(props) {
 		{key: 'STDD',name: '標準房 雙人床 （兩人）'},
 		{key: 'STDDB',name: '標準房 雙人床 包早餐 （兩人）'},
 		{key: 'STDDBD',name: '標準房 雙人床 包早餐和晚餐 （兩人）'},
+		{key: 'CLST',name: '經典式 兩張單人床 （兩人）' },
+		{key: 'CLSTB',name: '經典式 兩張單人床 包早餐 （兩人）'},
+		{key: 'CLSTBD',name: '經典式 兩張單人床 包早餐和晚餐 （兩人）'},
 	];
 
 	var days = parseInt((new Date(checkoutdate)-new Date(checkindate))/(60*60*24*1000));
@@ -223,6 +241,7 @@ function Booknow(props) {
 			    						: props.language === 'ZN' ? `支付`
 			    						: `Pay`
     							),
+					  image: logo,
 				      locale: (props.language === 'TH' ? 'th'
 			    						: props.language === 'JP' ? 'ja'
 			    						: props.language === 'CN' ? 'zh'
@@ -230,6 +249,7 @@ function Booknow(props) {
 			    						: 'en'),
 					  frameLabel: 'Sinkiat Thani Hotel',
 					  defaultPaymentMethod: "credit_card",
+					  otherPaymentMethods: "truemoney,promptpay,alipay,bill_payment_tesco_lotus,internet_banking"
 					});
 		
 					// // OmiseCard.configureButton('#checkout-button', {
@@ -347,7 +367,7 @@ function Booknow(props) {
 			    						: props.language === 'CN' ? `订房`
 			    						: props.language === 'ZN' ? `訂房`
 			    						: `Make a reservation`
-			    					} (TEST)
+			    					}
 			    				</div>
 				    				{ !show ? <div className='w-100'>
 				    								    					<form className='flex flex-row items-center'>
@@ -401,7 +421,6 @@ function Booknow(props) {
 					    									    							}
 				    										    							</label>
 				    										    							 <DateRangePicker
-																				        	  className='w-100 br2 pa2 ma2'
 																							  startDate={startdate} // momentPropTypes.momentObj or null,
 																							  startDateId="STARTDATEID" // PropTypes.string.isRequired,
 																							  endDate={enddate} // momentPropTypes.momentObj or null,
@@ -631,7 +650,7 @@ function Booknow(props) {
 																			    						: `Remark`
 						    									    							}: {remark}</div>
 					    								</div>
-					    								<form id="checkoutForm" method="POST" action="https://www.sinkiathotel.com/checkout.php" >
+					    								<form id="checkoutForm" method="POST" action="https://www.sinkiathotel.com/payment/checkout" >
 						    								<input type="hidden" name="guestName" value={name} />
 															<input type="hidden" name="guestEmail" value={email} />
   															<input type="hidden" name="guestTel" value={tel} />
@@ -668,7 +687,7 @@ function Booknow(props) {
 										    					}
 						    								</div>
 					                   						<input className='br3 b--yellow bg-yellow black ml2' type='submit' id='checkout-button' value={
-					                   							props.language === 'TH' ? `ชำระเงินด้วยบัตรเครดิต/เดบิต`
+					                   							props.language === 'TH' ? `ชำระเงิน`
 																			    						: props.language === 'JP' ? `支払い`
 																			    						: props.language === 'CN' ? `付款`
 																			    						: props.language === 'ZN' ? `付款`

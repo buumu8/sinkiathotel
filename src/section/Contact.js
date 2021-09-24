@@ -32,21 +32,21 @@ function Contact(props) {
 				    				<div>50 ถ.บุรีวานิช ต.พิมาน อ.เมือง จ.สตูล 91000</div>
 				    				<div>โทร: 074 711 336</div>
 				    				<div>มือถือ/ไลน์: 091 847 1057</div>
-				    				<div>อีเมล: <a href='mailto:contact@sinkiathotel.com'>contact@sinkiathotel.com</a></div>
+				    				<div>อีเมล: <a href='mailto:contact@sinkiathotel.com?cc=sinkiatfront@gmail.com&bcc=reservesinkiat@gmail.com&subject=Inquiryสอบถามข้อมูล'>contact@sinkiathotel.com</a></div>
 				    			  </div>
 				    			: language === 'ZN' ? <div>
 				    				<div className='f3 yellow tc'>新建興特尼酒店</div>
 				    				<div>50 Buriwanich Rd., Phiman, Mueang, Satun, 91000 Thailand</div>
 				    				<div>電話號碼: +66 074 711 336</div>
 				    				<div>手機號碼: +66 91 847 1057</div>
-				    				<div>電子郵件: <a href='mailto:contact@sinkiathotel.com'>contact@sinkiathotel.com</a></div>
+				    				<div>電子郵件: <a href='mailto:contact@sinkiathotel.com?cc=sinkiatfront@gmail.com&bcc=reservesinkiat@gmail.com&subject=Inquiryสอบถามข้อมูล'>contact@sinkiathotel.com</a></div>
 				    			  </div>
 				    			: language === 'CN' ? <div>
 				    				<div className='f3 yellow tc'>新建兴特尼酒店</div>
 				    				<div>50 Buriwanich Rd., Phiman, Mueang, Satun, 91000 Thailand</div>
 				    				<div>电话号码: +66 074 711 336</div>
 				    				<div>手机号码: +66 91 847 1057</div>
-				    				<div>电子邮件: <a href='mailto:contact@sinkiathotel.com'>contact@sinkiathotel.com</a></div>
+				    				<div>电子邮件: <a href='mailto:contact@sinkiathotel.com?cc=sinkiatfront@gmail.com&bcc=reservesinkiat@gmail.com&subject=Inquiryสอบถามข้อมูล'>contact@sinkiathotel.com</a></div>
 				    			  </div>
 				    			: language === 'JP' ? 
 				    			  <div>
@@ -54,14 +54,14 @@ function Contact(props) {
 				    				<div>タイ、９１０００、サトゥン府、ピマン、ムァンサトゥン、サトゥンターニ、９/１１ー１２</div>
 				    				<div>電話番号: +66 074 711 336</div>
 				    				<div>携帯電話・ライン: +66 91 847 1057</div>
-				    				<div>メール: <a href='mailto:contact@sinkiathotel.com'>contact@sinkiathotel.com</a></div>
+				    				<div>メール: <a href='mailto:contact@sinkiathotel.com?cc=sinkiatfront@gmail.com&bcc=reservesinkiat@gmail.com&subject=Inquiryสอบถามข้อมูล'>contact@sinkiathotel.com</a></div>
 				    			  </div>
 				    			: <div>
 				    				<div className='f3 yellow tc'>Sinkiat Thani Hotel</div>
 				    				<div>50 Buriwanich Rd., Phiman, Mueang, Satun, 91000 Thailand</div>
 				    				<div>Tel: +66 074 711 336</div>
 				    				<div>Mobile: +66 91 847 1057</div>
-				    				<div>Email: <a href='mailto:contact@sinkiathotel.com'>contact@sinkiathotel.com</a></div>
+				    				<div>Email: <a href='mailto:contact@sinkiathotel.com?cc=sinkiatfront@gmail.com&bcc=reservesinkiat@gmail.com&subject=Inquiryสอบถามข้อมูล'>contact@sinkiathotel.com</a></div>
 				    			  </div>
 				    		}
 				    		</div>
